@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Library | Pixel & Brew</title>
+    <link rel="icon" href="assets/logo-icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="announcement-bar">
+        Good games, great coffee and good company.
+        <a href="visit.html">Plan your visit</a>
+    </div>
+
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <a href="index.html" class="logo" aria-label="Pixel and Brew home">
+                <img src="assets/logo-standard.svg" alt="Pixel & Brew Independent Games Café">
+            </a>
+            <button class="menu-toggle" id="menu-toggle" type="button"
+                aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="primary-navigation">☰</button>
+            <nav class="nav-menu" id="primary-navigation" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="games.html" aria-current="page">Game Library</a>
+                <a href="visit.html">Visit Us</a>
+                <a href="private-hire.html" class="nav-cta">Private Hire</a>
+            </nav>
+        </div>
+    </header>
+
+    
+<main id="main-content">
+
+    <!-- PAGE HERO -->
+    <section class="games-hero">
+
+        <div class="container games-hero-content">
+
+            <p class="eyebrow">LET THE FUN BEGIN</p>
+
+            <h1>Find Your Next Favourite Game</h1>
+
+            <p>
+                From laugh-out-loud party games to strategic
+                challenges and classic arcade experiences,
+                discover something new to play at Pixel & Brew.
+            </p>
+
+            <a href="#game-library" class="btn btn-primary">
+                Browse All Games
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- GAME LIBRARY -->
+    <section class="game-library-section" id="game-library">
+
+        <div class="container">
+
+            <div class="library-heading">
+
+                <div>
+                    <p class="eyebrow">EXPLORE OUR COLLECTION</p>
+
+                    <h2 class="section-heading">The Game Library</h2>
+
+                    <p class="section-intro">
+                        Find the perfect game for your next visit.
+                    </p>
+                </div>
+
+                <div class="game-count" id="game-count" aria-live="polite">
+                    Loading games...
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="game-search-wrapper">
+
+                <label for="game-search">
+                    Search for a game
+                </label>
+
+                <input
+                    type="search"
+                    id="game-search"
+                    placeholder="Try searching Codebreakers..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- FILTERS -->
+            <div class="game-filters">
+
+                <div class="filter-group">
+
+                    <label for="category-filter">
+                        Game Category
+                    </label>
+
+                    <select id="category-filter">
+
+                        <option value="all">All Categories</option>
+
+                        <option value="Party">Party</option>
+
+                        <option value="Strategy">Strategy</option>
+
+                        <option value="Cooperative">Cooperative</option>
+
+                        <option value="Card Game">Card Game</option>
+
+                        <option value="Retro Video Game">
+                            Retro Video Game
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="vibe-filter">
+                        Playing Vibe
+                    </label>
+
+                    <select id="vibe-filter">
+
+                        <option value="all">All Vibes</option>
+
+                        <option value="Social">Social</option>
+
+                        <option value="Strategic">Strategic</option>
+
+                        <option value="Chill">Chill</option>
+
+                        <option value="Competitive">Competitive</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="availability-filter">
+                        Availability
+                    </label>
+
+                    <select id="availability-filter">
+
+                        <option value="all">All Games</option>
+
+                        <option value="available">Available Now</option>
+
+                        <option value="unavailable">Currently Unavailable</option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="reset-filters"
+                    class="reset-filters">
+                    Clear Filters
+                </button>
+
+            </div>
+
+
+            <!-- LOADING MESSAGE -->
+            <div id="loading-message" class="api-message" role="status">
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <p>Finding your next favourite game...</p>
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+            <div
+                id="error-message"
+                class="api-message error-message"
+                role="alert"
+                hidden>
+
+                <h3>Oops! We couldn't load the games.</h3>
+
+                <p>
+                    Please check your internet connection and try again.
+                </p>
+
+                <button type="button" id="retry-button" class="btn btn-primary">
+                    Try Again
+                </button>
+
+            </div>
+
+
+            <!-- EMPTY RESULTS MESSAGE -->
+            <div id="empty-message" class="empty-message" hidden>
+
+                <span>🎲</span>
+
+                <h3>No games found</h3>
+
+                <p>
+                    Try changing your search or filter options.
+                </p>
+
+            </div>
+
+
+            <!-- DYNAMIC GAME CARDS -->
+            <div
+                class="game-grid"
+                id="game-grid"
+                aria-label="Game library results"
+                aria-busy="true">
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- FIRST-TIME VISITOR SECTION -->
+    <section class="new-player-section">
+
+        <div class="container new-player-content">
+
+            <div class="new-player-icon">🎲</div>
+
+            <div>
+
+                <p class="eyebrow">NEW TO BOARD GAMES?</p>
+
+                <h2>Don't Know Where to Start?</h2>
+
+                <p>
+                    No experience needed! Our friendly team can
+                    recommend a game and explain the rules.
+                    Just choose your favourite drink and let
+                    the fun begin.
+                </p>
+
+                <a href="visit.html" class="btn btn-primary">
+                    Plan Your Visit
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="assets/logo-standard.svg" alt="Pixel & Brew Independent Games Café" class="footer-logo">
+                    <p class="footer-description">More than a café. A place to play, connect and enjoy great coffee.</p>
+                </div>
+                <div>
+                    <h2 class="footer-title">Explore</h2>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="games.html">Game Library</a></li>
+                        <li><a href="visit.html">Visit Us</a></li>
+                        <li><a href="private-hire.html">Private Hire</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title">Find Us</h2>
+                    <ul class="footer-links">
+                        <li><span>12 Station Approach, Newbridge, PB4 2KL</span></li>
+                        <li><a href="tel:01632960321">01632 960321</a></li>
+                        <li><a href="mailto:hello@pixelandbrew.example">hello@pixelandbrew.example</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Pixel & Brew. All rights reserved.</p>
+                <p>Made for game lovers, coffee drinkers and everyone in between.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- JavaScript files -->
+    <script src="js/main.js" defer></script>
+    <script src="js/games.js" defer></script>
+</body>
+</html>
