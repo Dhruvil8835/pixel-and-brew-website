@@ -93,7 +93,7 @@ Initial manual testing has been carried out to check:
 
 The website is intended to be published using GitHub Pages.
 
-**Live website:** [Add your GitHub Pages URL after deployment]
+**Live website:** https://dhruvil8835.github.io/pixel-and-brew-website/
 
 ## 10. Project Purpose
 
