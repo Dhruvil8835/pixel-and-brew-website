@@ -508,7 +508,7 @@ section {
     font-size: 30px;
 }
 
-.highlight-item h3 {
+.highlight-item h2 {
     color: var(--purple);
     font-family: var(--font-heading);
     font-size: 17px;
@@ -2060,7 +2060,7 @@ section {
 }
 
 .form-disclaimer {
-    color: #777;
+    color: #666;
     font-size: 11px;
     line-height: 1.6;
     border-top: 1px solid #EEEAF3;
